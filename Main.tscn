@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cwr0r8tqh1nwv"]
+
+[ext_resource type="PackedScene" uid="uid://cchphitsv7xht" path="res://scripts/world/borivali_building.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://dajv4nhm1kxyr" path="res://scripts/player/isometric_camera.gd" id="2_3dxm6"]
+[ext_resource type="PackedScene" uid="uid://beidcul4i7pwd" path="res://scripts/world/streetlight.tscn" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://cvk1wda6ok2y2" path="res://scripts/world/borivalistreet.tscn" id="3_r0du0"]
+[ext_resource type="PackedScene" uid="uid://d08rilopl5yex" path="res://scenes/world/BorivaliBlock.tscn" id="4_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://40ctuwy5kxtb" path="res://scenes/players/Player.tscn" id="5_fos0i"]
+
+[sub_resource type="Environment" id="Environment_rxg2q"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rxg2q"]
+size = Vector2(30, 30)
+center_offset = Vector3(0, -0.1, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uu6xs"]
+resource_local_to_scene = true
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0du0"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_glv2v"]
+material = SubResource("StandardMaterial3D_r0du0")
+size = Vector2(30, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fos0i"]
+albedo_color = Color(0.27058825, 0.27450982, 0.28627452, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
+next_pass = SubResource("StandardMaterial3D_fos0i")
+albedo_color = Color(0.73991567, 0.8078801, 0.93621004, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_uu6xs"]
+size = Vector2(30, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm0pq"]
+albedo_color = Color(0.78200054, 0.7422346, 0.6860943, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glv2v"]
+size = Vector3(30, 0.25, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3dxm6"]
+albedo_color = Color(0.72156864, 0.69803923, 0.6509804, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uu6xs"]
+size = Vector3(2.8, 0.65, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trn2v"]
+albedo_color = Color(0.7882353, 0.30980393, 0.20784314, 1)
+
+[node name="Main" type="Node3D" unique_id=570522464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008208156, 0.005649328, -0.002090931)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=368531518]
+environment = SubResource("Environment_rxg2q")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=531860704]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=720447306]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1220311721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16105402, -0.1998024, -0.0066490173)
+mesh = SubResource("PlaneMesh_rxg2q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=798323495]
+shape = SubResource("BoxShape3D_uu6xs")
+
+[node name="BorivaliBuilding" parent="." unique_id=733175466 instance=ExtResource("1_glv2v")]
+
+[node name="IsometricCamera" type="Camera3D" parent="." unique_id=664386343 node_paths=PackedStringArray("target")]
+transform = Transform3D(-0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, 0.4055798, -0.579228, 18, 18, -18)
+projection = 1
+current = true
+size = 24.0
+script = ExtResource("2_3dxm6")
+target = NodePath("../Player")
+
+[node name="Mainroad" type="MeshInstance3D" parent="." unique_id=1706297541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -10)
+mesh = SubResource("PlaneMesh_glv2v")
+surface_material_override/0 = SubResource("StandardMaterial3D_uu6xs")
+
+[node name="Mainfootpath" type="MeshInstance3D" parent="." unique_id=1266206097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -6.2)
+mesh = SubResource("PlaneMesh_uu6xs")
+surface_material_override/0 = SubResource("StandardMaterial3D_cm0pq")
+
+[node name="RoadCurb" type="MeshInstance3D" parent="." unique_id=2017453960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -6.98)
+mesh = SubResource("BoxMesh_glv2v")
+surface_material_override/0 = SubResource("StandardMaterial3D_3dxm6")
+
+[node name="Streetlight" parent="." unique_id=466110760 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -6.2)
+
+[node name="Streetlight2" parent="." unique_id=1173646990 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -6.2)
+
+[node name="ShopSign1" type="MeshInstance3D" parent="." unique_id=1753967950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, -4.2)
+mesh = SubResource("BoxMesh_uu6xs")
+surface_material_override/0 = SubResource("StandardMaterial3D_trn2v")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1724863307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 3, -4.28)
+modulate = Color(1, 0.9411765, 0.8352941, 1)
+text = "IRANI TEA HOUSE"
+font_size = 48
+
+[node name="Borivalistreet" parent="." unique_id=538511784 instance=ExtResource("3_r0du0")]
+
+[node name="Borivaliblock" parent="." unique_id=986610363 instance=ExtResource("4_cm0pq")]
+
+[node name="Player" parent="." unique_id=662864804 instance=ExtResource("5_fos0i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -10)

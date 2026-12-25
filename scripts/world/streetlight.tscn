@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://beidcul4i7pwd"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a4vti"]
+top_radius = 0.08
+bottom_radius = 0.12
+height = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_m42c8"]
+size = Vector3(0.8, 0.2, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
+albedo_color = Color(0.6672357, 0.59935206, 0.27110776, 1)
+
+[node name="Streetlight" type="Node3D" unique_id=466110760]
+
+[node name="Streetlightpole" type="MeshInstance3D" parent="." unique_id=1186330074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("CylinderMesh_a4vti")
+
+[node name="Lighthead" type="MeshInstance3D" parent="." unique_id=427491798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 4, 0)
+mesh = SubResource("BoxMesh_m42c8")
+surface_material_override/0 = SubResource("StandardMaterial3D_uu6xs")
+
+[node name="Streetlightglow" type="OmniLight3D" parent="." unique_id=877692170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 3.85, 0)
+light_color = Color(0.9657261, 0.91819054, 0.83280474, 1)
+light_energy = 1.5
+light_size = 8.0

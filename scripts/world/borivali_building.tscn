@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cchphitsv7xht"]
+
+[ext_resource type="Script" uid="uid://c46hsvl4y370h" path="res://scripts/world/borivali_building.gd" id="1_wpias"]
+
+[node name="BorivaliBuilding" type="StaticBody3D" unique_id=733175466]
+script = ExtResource("1_wpias")

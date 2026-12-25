@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d08rilopl5yex"]
+
+[ext_resource type="Script" uid="uid://dpyfq7kwbm6hq" path="res://scripts/world/borivali_block.gd" id="1_e8u0m"]
+
+[node name="Borivaliblock" type="Node3D" unique_id=986610363]
+script = ExtResource("1_e8u0m")
